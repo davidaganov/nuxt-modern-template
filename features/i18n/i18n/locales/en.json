@@ -1,0 +1,32 @@
+{
+  "home": {
+    "badge": "Template v{version}",
+    "hero": {
+      "title": "Modern Nuxt",
+      "subtitle": "Starter Template",
+      "description": "A clean, performant Nuxt 4 starter template with TypeScript and optimized developer experience."
+    },
+    "actions": {
+      "getStarted": "Get Started",
+      "readMore": "Read More",
+      "blog": "Blog"
+    }
+  },
+  "about": {
+    "title": "About",
+    "description": "This template is a starting point for your modern Nuxt 4 project.",
+    "features": {
+      "i18n": "i18n Support",
+      "tailwind": "Tailwind CSS",
+      "tests": "Unit Tests (Vitest)",
+      "pinia": "Pinia Support",
+      "content": "Nuxt Content"
+    },
+    "returnButton": "← Return"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Read article",
+    "returnButton": "← Return"
+  }
+}

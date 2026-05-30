@@ -1,0 +1,101 @@
+{
+  "name": "content",
+  "requires": ["demo-pages"],
+  "copy": [
+    "content.config.ts",
+    "content/blog/en/hello.md",
+    "content/blog/en/welcome.md",
+    "content/blog/ru/hello.md",
+    "content/blog/ru/welcome.md",
+    "app/pages/blog/index.vue",
+    "app/pages/blog/[slug].vue",
+    "app/components/pages/blog/BlogPage.vue",
+    "app/components/pages/blog/BlogPostPage.vue",
+    "app/composables/useBlogPosts.ts",
+    "layers/base/app/pages/blog/index.vue",
+    "layers/base/app/pages/blog/[slug].vue",
+    "layers/base/app/components/pages/blog/BlogPage.vue",
+    "layers/base/app/components/pages/blog/BlogPostPage.vue"
+  ],
+  "patches": [
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:modules",
+      "lines": ["    \"@nuxt/content\","]
+    },
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:config",
+      "lines": [
+        "  content: {",
+        "    experimental: {",
+        "      sqliteConnector: \"native\"",
+        "    }",
+        "  },"
+      ]
+    },
+    {
+      "file": "app/types/enums/path.enum.ts",
+      "action": "replace-marker",
+      "marker": "  ABOUT = \"/about\"\n  // @webstack:route-path-extra",
+      "lines": ["  ABOUT = \"/about\",", "  BLOG = \"/blog\""]
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-blog -->",
+      "lines": [
+        "<UiButton",
+        "      class=\"w-full\"",
+        "      type=\"outline\"",
+        "      :to=\"ROUTE_PATH.BLOG\"",
+        "    >",
+        "      <!-- @webstack:home-actions-blog-label -->",
+        "      Blog",
+        "    </UiButton>"
+      ]
+    },
+    {
+      "file": "layers/base/app/types/enums/path.enum.ts",
+      "action": "replace-marker",
+      "marker": "  ABOUT = \"/about\"\n  // @webstack:route-path-extra",
+      "lines": ["  ABOUT = \"/about\",", "  BLOG = \"/blog\""],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-blog -->",
+      "lines": [
+        "<UiButton",
+        "      class=\"w-full\"",
+        "      type=\"outline\"",
+        "      :to=\"ROUTE_PATH.BLOG\"",
+        "    >",
+        "      <!-- @webstack:home-actions-blog-label -->",
+        "      Blog",
+        "    </UiButton>"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/about/AboutInfo.vue",
+      "action": "replace-marker",
+      "marker": "  { title: t(\"about.features.tests\"), icon: \"🧪\" }",
+      "lines": ["  { title: t(\"about.features.content\"), icon: \"📝\" }"],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/about/AboutInfo.vue",
+      "action": "replace-marker",
+      "marker": "  { title: t(\"about.features.tests\"), icon: \"🧪\" }",
+      "lines": ["  { title: t(\"about.features.content\"), icon: \"📝\" }"],
+      "optional": true
+    }
+  ],
+  "packageJson": {
+    "dependencies": ["@nuxt/content"]
+  }
+}

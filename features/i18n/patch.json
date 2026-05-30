@@ -1,0 +1,529 @@
+{
+  "name": "i18n",
+  "requires": [],
+  "copy": [
+    "i18n/locales/en.json",
+    "i18n/locales/ru.json",
+    "app/components/ui/UiLanguageSwitcher.vue",
+    "layers/ui/app/components/ui/UiLanguageSwitcher.vue",
+    "app/types/enums/locales.enum.ts",
+    "app/types/locales.interface.ts",
+    "layers/base/app/types/enums/locales.enum.ts",
+    "layers/base/app/types/locales.interface.ts",
+    "polyglot.config.json"
+  ],
+  "patches": [
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:modules",
+      "lines": [
+        "    \"@nuxtjs/i18n\","
+      ]
+    },
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:config",
+      "lines": [
+        "  i18n: {",
+        "    locales: [",
+        "      { code: \"en\", language: \"en-US\", file: \"en.json\" },",
+        "      { code: \"ru\", language: \"ru-RU\", file: \"ru.json\" }",
+        "    ],",
+        "    defaultLocale: \"en\",",
+        "    langDir: \"locales\",",
+        "    strategy: \"prefix_and_default\",",
+        "    detectBrowserLanguage: {",
+        "      useCookie: true,",
+        "      cookieKey: \"i18n_redirected\",",
+        "      redirectOn: \"root\"",
+        "    }",
+        "  },"
+      ]
+    },
+    {
+      "file": "app/types/enums/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:enum-exports",
+      "lines": [
+        "export * from \"./locales.enum\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/types/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:type-exports",
+      "lines": [
+        "export * from \"./locales.interface\""
+      ],
+      "optional": true
+    },
+    {
+      "file": ".env.example",
+      "action": "replace-marker",
+      "marker": "NUXT_DEFAULT_LOCALE=en",
+      "lines": [
+        "NUXT_DEFAULT_LOCALE=en",
+        "NUXT_POLYGLOT_API_KEY=your_api_key_here"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-badge -->\n      Template v{{ appVersion }}",
+      "lines": [
+        "{{ $t(\"home.badge\", { version: appVersion }) }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-title -->\n        Modern Nuxt",
+      "lines": [
+        "<!-- @webstack:hero-title -->",
+        "        {{ $t(\"home.hero.title\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-subtitle -->\n        Starter Template",
+      "lines": [
+        "{{ $t(\"home.hero.subtitle\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-description -->\n      A clean, performant Nuxt 4 starter template with TypeScript and optimized developer experience.",
+      "lines": [
+        "<!-- @webstack:hero-description -->",
+        "      {{ $t(\"home.hero.description\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-get-started -->\n      Get Started",
+      "lines": [
+        "{{ $t(\"home.actions.getStarted\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-read-more -->\n      Read More",
+      "lines": [
+        "{{ $t(\"home.actions.readMore\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-title -->Blog",
+      "lines": [
+        "{{ $t(\"blog.title\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-return-button -->\n      ← Return",
+      "lines": [
+        "{{ $t(\"blog.returnButton\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-return-button -->\n      ← Return",
+      "lines": [
+        "{{ $t(\"blog.returnButton\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:about-title -->\n      About",
+      "lines": [
+        "{{ $t(\"about.title\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:about-description -->\n      This template is a starting point for your modern Nuxt 4 project.",
+      "lines": [
+        "<!-- @webstack:about-description -->",
+        "      {{ $t(\"about.description\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:about-return-button -->\n      ← Return",
+      "lines": [
+        "{{ $t(\"about.returnButton\") }}"
+      ]
+    },
+    {
+      "file": "app/components/pages/about/AboutInfo.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:about-info-imports",
+      "lines": [
+        "const { t } = useI18n()"
+      ]
+    },
+    {
+      "file": "app/components/pages/about/AboutInfo.vue",
+      "action": "replace-marker",
+      "marker": "  // @webstack:about-features\n  { title: \"Modern Nuxt 4\", icon: \"⚡\" },\n  { title: \"TypeScript\", icon: \"📘\" },\n  { title: \"Performance\", icon: \"🚀\" },\n  { title: \"Modern Styling\", icon: \"🎨\" }",
+      "lines": [
+        "  { title: t(\"about.features.i18n\"), icon: \"🌍\" },",
+        "  { title: t(\"about.features.tailwind\"), icon: \"🎨\" },",
+        "  { title: t(\"about.features.pinia\"), icon: \"📦\" },",
+        "  { title: t(\"about.features.tests\"), icon: \"🧪\" }"
+      ]
+    },
+    {
+      "file": "app/app.vue",
+      "action": "replace-marker",
+      "marker": "useSiteHead()",
+      "lines": [
+        "useSiteI18nHead()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/layouts/default.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:layout-imports",
+      "lines": [
+        "import UiLanguageSwitcher from \"@/components/ui/UiLanguageSwitcher.vue\""
+      ]
+    },
+    {
+      "file": "app/layouts/default.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:layout-top-bar -->",
+      "lines": [
+        "<UiLanguageSwitcher />"
+      ]
+    },
+    {
+      "file": "layers/base/app/types/enums/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:enum-exports",
+      "lines": [
+        "export * from \"./locales.enum\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/types/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:type-exports",
+      "lines": [
+        "export * from \"./locales.interface\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-badge -->\n      Template v{{ appVersion }}",
+      "lines": [
+        "{{ $t(\"home.badge\", { version: appVersion }) }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-title -->\n        Modern Nuxt",
+      "lines": [
+        "<!-- @webstack:hero-title -->",
+        "        {{ $t(\"home.hero.title\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-subtitle -->\n        Starter Template",
+      "lines": [
+        "{{ $t(\"home.hero.subtitle\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:hero-description -->\n      A clean, performant Nuxt 4 starter template with TypeScript and optimized developer experience.",
+      "lines": [
+        "<!-- @webstack:hero-description -->",
+        "      {{ $t(\"home.hero.description\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-get-started -->\n      Get Started",
+      "lines": [
+        "{{ $t(\"home.actions.getStarted\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-read-more -->\n      Read More",
+      "lines": [
+        "{{ $t(\"home.actions.readMore\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-title -->Blog",
+      "lines": [
+        "{{ $t(\"blog.title\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-return-button -->\n      ← Return",
+      "lines": [
+        "{{ $t(\"blog.returnButton\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-return-button -->\n      ← Return",
+      "lines": [
+        "{{ $t(\"blog.returnButton\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/layouts/default.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:layout-imports",
+      "lines": [
+        "import UiLanguageSwitcher from \"@ui/components/ui/UiLanguageSwitcher.vue\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/layouts/default.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:layout-top-bar -->",
+      "lines": [
+        "<UiLanguageSwitcher />"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"`/blog/${postSlug(post.path)}`\"",
+      "lines": [
+        ":to=\"localePath(`/blog/${postSlug(post.path)}`)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.HOME\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.HOME)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"`/blog/${postSlug(post.path)}`\"",
+      "lines": [
+        ":to=\"localePath(`/blog/${postSlug(post.path)}`)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.HOME\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.HOME)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.BLOG\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.BLOG)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPostPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.BLOG\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.BLOG)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.ABOUT\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.ABOUT)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.BLOG\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.BLOG)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.ABOUT\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.ABOUT)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.BLOG\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.BLOG)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.HOME\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.HOME)\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:i18n-locale-path",
+      "lines": [
+        "const localePath = useLocalePath()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/about/AboutPage.vue",
+      "action": "replace-marker",
+      "marker": ":to=\"ROUTE_PATH.HOME\"",
+      "lines": [
+        ":to=\"localePath(ROUTE_PATH.HOME)\""
+      ],
+      "optional": true
+    }
+  ],
+  "packageJson": {
+    "dependencies": [
+      "@nuxtjs/i18n"
+    ],
+    "devDependencies": [
+      "polyglot-keeper"
+    ],
+    "scripts": {
+      "translate": "polyglot-keeper sync"
+    }
+  }
+}

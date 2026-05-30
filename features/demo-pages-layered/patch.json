@@ -1,0 +1,37 @@
+{
+  "name": "demo-pages-layered",
+  "requires": [],
+  "copy": [
+    "layers/base/app/pages/index.vue",
+    "layers/base/app/pages/about.vue",
+    "layers/base/app/types/enums/path.enum.ts",
+    "layers/base/app/types/enums/index.ts",
+    "layers/base/app/types/index.ts",
+    "layers/base/app/components/pages/home/HomePage.vue",
+    "layers/base/app/components/pages/home/HomeHero.vue",
+    "layers/base/app/components/pages/home/HomeActions.vue",
+    "layers/base/app/components/pages/about/AboutPage.vue",
+    "layers/base/app/components/pages/about/AboutInfo.vue",
+    "layers/ui/app/components/ui/UiButton.vue",
+    "layers/base/app/layouts/default.vue"
+  ],
+  "patches": [
+    {
+      "file": "layers/base/app/types/enums/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:enum-exports",
+      "lines": [
+        "export * from \"./path.enum\""
+      ]
+    },
+    {
+      "file": "layers/base/app/types/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:type-exports",
+      "lines": [
+        "export * from \"./enums\""
+      ]
+    }
+  ],
+  "packageJson": {}
+}

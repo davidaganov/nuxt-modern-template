@@ -1,0 +1,32 @@
+{
+  "home": {
+    "badge": "Шаблон v{version}",
+    "hero": {
+      "title": "Modern Nuxt",
+      "subtitle": "Стартовый шаблон",
+      "description": "Чистый и производительный шаблон Nuxt 4 с TypeScript и оптимизированной средой разработки."
+    },
+    "actions": {
+      "getStarted": "Начать",
+      "readMore": "Подробнее",
+      "blog": "Блог"
+    }
+  },
+  "about": {
+    "title": "О проекте",
+    "description": "Этот шаблон — отправная точка для вашего современного проекта на Nuxt 4.",
+    "features": {
+      "i18n": "Поддержка i18n",
+      "tailwind": "Tailwind CSS",
+      "tests": "Unit-тесты (Vitest)",
+      "pinia": "Поддержка Pinia",
+      "content": "Nuxt Content"
+    },
+    "returnButton": "← Назад"
+  },
+  "blog": {
+    "title": "Блог",
+    "readMore": "Читать статью",
+    "returnButton": "← Назад"
+  }
+}

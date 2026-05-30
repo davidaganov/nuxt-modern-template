@@ -1,0 +1,155 @@
+{
+  "name": "tailwind",
+  "requires": [
+    "demo-pages"
+  ],
+  "copy": [
+    "app/assets/styles/main.css",
+    "app/assets/styles/lib/tailwind.css",
+    "layers/base/app/assets/styles/main.css",
+    "layers/base/app/assets/styles/lib/tailwind.css"
+  ],
+  "patches": [
+    {
+      "file": "layers/ui/app/components/ui/UiButton.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { computed } from \"vue\"\r\n\r\nconst props = withDefaults(\r\n  defineProps<{\r\n    type?: \"primary\" | \"secondary\" | \"outline\"\r\n    disabled?: boolean\r\n    loading?: boolean\r\n    to?: string\r\n  }>(),\r\n  {\r\n    type: \"primary\",\r\n    disabled: false,\r\n    loading: false,\r\n    to: undefined\r\n  }\r\n)\r\n\r\nconst emit = defineEmits<{\r\n  (e: \"click\", event: MouseEvent): void\r\n}>()\r\n\r\nconst isDisabled = computed(() => props.disabled || props.loading)\r\n\r\nconst buttonClasses = computed(() => [\r\n  \"inline-flex items-center justify-center w-full rounded-lg px-5 py-2.5 transition-all duration-300\",\r\n  {\r\n    \"bg-primary shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:brightness-110 cursor-pointer\":\r\n      props.type === \"primary\",\r\n    \"bg-secondary border border-white/10 hover:brightness-110 cursor-pointer\":\r\n      props.type === \"secondary\",\r\n    \"border border-primary/50 bg-primary/5 hover:brightness-110 cursor-pointer\": props.type === \"outline\",\r\n    \"opacity-50 cursor-not-allowed pointer-events-none\": isDisabled.value\r\n  }\r\n])\r\n\r\nconst textClasses = computed(() => [\r\n  \"text-sm font-medium tracking-wide\",\r\n  {\r\n    \"text-white\": props.type === \"primary\" || props.type === \"secondary\",\r\n    \"text-primary\": props.type === \"outline\"\r\n  }\r\n])\r\n\r\nconst onClick = (event: MouseEvent) => {\r\n  if (isDisabled.value) {\r\n    event.preventDefault()\r\n    return\r\n  }\r\n  emit(\"click\", event)\r\n}\r\n</script>\r\n\r\n<template>\r\n  <NuxtLink\r\n    v-if=\"to\"\r\n    :to=\"to\"\r\n    :class=\"buttonClasses\"\r\n    :aria-disabled=\"isDisabled || undefined\"\r\n    :tabindex=\"isDisabled ? -1 : undefined\"\r\n    @click=\"onClick\"\r\n  >\r\n    <span\r\n      v-if=\"!loading\"\r\n      :class=\"textClasses\"\r\n    >\r\n      <slot />\r\n    </span>\r\n    <span\r\n      v-else\r\n      class=\"text-sm font-medium text-white opacity-70\"\r\n    >\r\n      Loading...\r\n    </span>\r\n  </NuxtLink>\r\n\r\n  <button\r\n    v-else\r\n    type=\"button\"\r\n    :class=\"buttonClasses\"\r\n    :disabled=\"isDisabled\"\r\n    @click=\"onClick\"\r\n  >\r\n    <span\r\n      v-if=\"!loading\"\r\n      :class=\"textClasses\"\r\n    >\r\n      <slot />\r\n    </span>\r\n    <span\r\n      v-else\r\n      class=\"text-sm font-medium text-white opacity-70\"\r\n    >\r\n      Loading...\r\n    </span>\r\n  </button>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/layouts/default.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:layout-imports\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex min-h-screen overflow-hidden flex-col bg-background relative\">\r\n    <div class=\"absolute top-4 pt-4 right-6 z-50 flex gap-3 items-center\">\r\n      <!-- @webstack:layout-top-bar -->\r\n      <!-- @webstack:nav-blog -->\r\n    </div>\r\n\r\n    <div class=\"flex-1 z-20 flex justify-center min-h-screen flex-col h-full p-5\">\r\n      <slot />\r\n    </div>\r\n\r\n    <div\r\n      class=\"absolute z-10 pointer-events-none bottom-10 -left-20 w-64 h-64 bg-violet-600/10 rounded-full blur-[100px]\"\r\n    />\r\n    <div\r\n      class=\"absolute z-10 pointer-events-none bottom-20 -right-20 w-80 h-80 bg-violet-600/10 rounded-full blur-[80px]\"\r\n    />\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomePage.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport HomeActions from \"@base/components/pages/home/HomeActions.vue\"\r\nimport HomeHero from \"@base/components/pages/home/HomeHero.vue\"\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex flex-col items-center justify-center min-h-[80vh] px-6 text-center\">\r\n    <HomeHero />\r\n    <HomeActions />\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:hero-imports\r\n// @webstack:hero-store-init\r\n\r\n// @webstack:hero-version\r\nconst appVersion = \"1.0.0\"\r\n</script>\r\n\r\n<template>\r\n  <div class=\"w-full text-center\">\r\n    <span\r\n      class=\"text-xs mb-6 inline-flex justify-center items-center rounded-full mx-auto bg-primary/10 px-4 py-1 border border-primary/20 font-bold text-primary tracking-widest\"\r\n    >\r\n      <!-- @webstack:hero-badge -->\r\n      Template v{{ appVersion }}\r\n    </span>\r\n\r\n    <div class=\"mx-auto mb-3 flex flex-col font-bold tracking-tighter justify-center items-center\">\r\n      <h1 class=\"text-white leading-[1.1] text-4xl md:text-6xl\">\r\n        <!-- @webstack:hero-title -->\r\n        Modern Nuxt\r\n      </h1>\r\n      <h2 class=\"text-primary leading-[1.1] text-4xl md:text-6xl\">\r\n        <!-- @webstack:hero-subtitle -->\r\n        Starter Template\r\n      </h2>\r\n    </div>\r\n\r\n    <p\r\n      class=\"block w-full max-w-2xl mx-auto mt-4 text-center text-gray-400 leading-relaxed text-lg md:text-xl\"\r\n    >\r\n      <!-- @webstack:hero-description -->\r\n      A clean, performant Nuxt 4 starter template with TypeScript and optimized developer experience.\r\n    </p>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { ROUTE_PATH } from \"@base/types\"\r\nimport UiButton from \"@ui/components/ui/UiButton.vue\"\r\n\r\n// @webstack:i18n-locale-path\r\n\r\nconst handleGetStarted = () => {\r\n  console.log(\"Get Started\")\r\n}\r\n</script>\r\n\r\n<template>\r\n  <div\r\n    class=\"flex w-full gap-2 flex-col mt-8 max-w-[180px] md:gap-4 md:flex-row md:mt-12 md:max-w-[520px]\"\r\n  >\r\n    <UiButton\r\n      class=\"w-full\"\r\n      type=\"primary\"\r\n      @click=\"handleGetStarted\"\r\n    >\r\n      <!-- @webstack:home-actions-get-started -->\r\n      Get Started\r\n    </UiButton>\r\n    <UiButton\r\n      class=\"w-full\"\r\n      type=\"outline\"\r\n      :to=\"ROUTE_PATH.ABOUT\"\r\n    >\r\n      <!-- @webstack:home-actions-read-more -->\r\n      Read More\r\n    </UiButton>\r\n    <!-- @webstack:home-actions-blog -->\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/components/pages/about/AboutPage.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { ROUTE_PATH } from \"@base/types\"\r\nimport AboutInfo from \"@base/components/pages/about/AboutInfo.vue\"\r\nimport UiButton from \"@ui/components/ui/UiButton.vue\"\r\n\r\n// @webstack:i18n-locale-path\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex flex-col items-center justify-center min-h-[80vh] px-6 text-center\">\r\n    <h1 class=\"text-4xl font-bold text-white tracking-tighter mb-4\">\r\n      <!-- @webstack:about-title -->\r\n      About\r\n    </h1>\r\n\r\n    <p class=\"max-w-lg mx-auto text-gray-400 text-lg leading-relaxed mb-10\">\r\n      <!-- @webstack:about-description -->\r\n      This template is a starting point for your modern Nuxt 4 project.\r\n    </p>\r\n\r\n    <AboutInfo />\r\n\r\n    <UiButton\r\n      type=\"outline\"\r\n      class=\"mt-8 max-w-xs w-full\"\r\n      :to=\"ROUTE_PATH.HOME\"\r\n    >\r\n      <!-- @webstack:about-return-button -->\r\n      ← Return\r\n    </UiButton>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "layers/base/app/components/pages/about/AboutInfo.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:about-info-imports\r\n\r\nconst features = [\r\n  // @webstack:about-features\r\n  { title: \"Modern Nuxt 4\", icon: \"⚡\" },\r\n  { title: \"TypeScript\", icon: \"📘\" },\r\n  { title: \"Performance\", icon: \"🚀\" },\r\n  { title: \"Modern Styling\", icon: \"🎨\" }\r\n]\r\n</script>\r\n\r\n<template>\r\n  <div class=\"grid grid-cols-2 gap-3 w-full max-w-md mt-2\">\r\n    <div\r\n      v-for=\"feature in features\"\r\n      :key=\"feature.title\"\r\n      class=\"flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10\"\r\n    >\r\n      <span class=\"text-xl\">{{ feature.icon }}</span>\r\n      <span class=\"text-sm font-medium text-gray-300\">\r\n        {{ feature.title }}\r\n      </span>\r\n    </div>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/layouts/default.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:layout-imports\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex min-h-screen overflow-hidden flex-col bg-background relative\">\r\n    <div class=\"absolute top-4 pt-4 right-6 z-50 flex gap-3 items-center\">\r\n      <!-- @webstack:layout-top-bar -->\r\n      <!-- @webstack:nav-blog -->\r\n    </div>\r\n\r\n    <div class=\"flex-1 z-20 flex justify-center min-h-screen flex-col h-full p-5\">\r\n      <slot />\r\n    </div>\r\n\r\n    <div\r\n      class=\"absolute z-10 pointer-events-none bottom-10 -left-20 w-64 h-64 bg-violet-600/10 rounded-full blur-[100px]\"\r\n    />\r\n    <div\r\n      class=\"absolute z-10 pointer-events-none bottom-20 -right-20 w-80 h-80 bg-violet-600/10 rounded-full blur-[80px]\"\r\n    />\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/ui/UiButton.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { computed } from \"vue\"\r\n\r\nconst props = withDefaults(\r\n  defineProps<{\r\n    type?: \"primary\" | \"secondary\" | \"outline\"\r\n    disabled?: boolean\r\n    loading?: boolean\r\n    to?: string\r\n  }>(),\r\n  {\r\n    type: \"primary\",\r\n    disabled: false,\r\n    loading: false,\r\n    to: undefined\r\n  }\r\n)\r\n\r\nconst emit = defineEmits<{\r\n  (e: \"click\", event: MouseEvent): void\r\n}>()\r\n\r\nconst isDisabled = computed(() => props.disabled || props.loading)\r\n\r\nconst buttonClasses = computed(() => [\r\n  \"inline-flex items-center justify-center w-full rounded-lg px-5 py-2.5 transition-all duration-300\",\r\n  {\r\n    \"bg-primary shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:brightness-110 cursor-pointer\":\r\n      props.type === \"primary\",\r\n    \"bg-secondary border border-white/10 hover:brightness-110 cursor-pointer\":\r\n      props.type === \"secondary\",\r\n    \"border border-primary/50 bg-primary/5 hover:brightness-110 cursor-pointer\": props.type === \"outline\",\r\n    \"opacity-50 cursor-not-allowed pointer-events-none\": isDisabled.value\r\n  }\r\n])\r\n\r\nconst textClasses = computed(() => [\r\n  \"text-sm font-medium tracking-wide\",\r\n  {\r\n    \"text-white\": props.type === \"primary\" || props.type === \"secondary\",\r\n    \"text-primary\": props.type === \"outline\"\r\n  }\r\n])\r\n\r\nconst onClick = (event: MouseEvent) => {\r\n  if (isDisabled.value) {\r\n    event.preventDefault()\r\n    return\r\n  }\r\n  emit(\"click\", event)\r\n}\r\n</script>\r\n\r\n<template>\r\n  <NuxtLink\r\n    v-if=\"to\"\r\n    :to=\"to\"\r\n    :class=\"buttonClasses\"\r\n    :aria-disabled=\"isDisabled || undefined\"\r\n    :tabindex=\"isDisabled ? -1 : undefined\"\r\n    @click=\"onClick\"\r\n  >\r\n    <span\r\n      v-if=\"!loading\"\r\n      :class=\"textClasses\"\r\n    >\r\n      <slot />\r\n    </span>\r\n    <span\r\n      v-else\r\n      class=\"text-sm font-medium text-white opacity-70\"\r\n    >\r\n      Loading...\r\n    </span>\r\n  </NuxtLink>\r\n\r\n  <button\r\n    v-else\r\n    type=\"button\"\r\n    :class=\"buttonClasses\"\r\n    :disabled=\"isDisabled\"\r\n    @click=\"onClick\"\r\n  >\r\n    <span\r\n      v-if=\"!loading\"\r\n      :class=\"textClasses\"\r\n    >\r\n      <slot />\r\n    </span>\r\n    <span\r\n      v-else\r\n      class=\"text-sm font-medium text-white opacity-70\"\r\n    >\r\n      Loading...\r\n    </span>\r\n  </button>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/pages/home/HomePage.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport HomeActions from \"@/components/pages/home/HomeActions.vue\"\r\nimport HomeHero from \"@/components/pages/home/HomeHero.vue\"\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex flex-col items-center justify-center min-h-[80vh] px-6 text-center\">\r\n    <HomeHero />\r\n    <HomeActions />\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:hero-imports\r\n// @webstack:hero-store-init\r\n\r\n// @webstack:hero-version\r\nconst appVersion = \"1.0.0\"\r\n</script>\r\n\r\n<template>\r\n  <div class=\"w-full text-center\">\r\n    <span\r\n      class=\"text-xs mb-6 inline-flex justify-center items-center rounded-full mx-auto bg-primary/10 px-4 py-1 border border-primary/20 font-bold text-primary tracking-widest\"\r\n    >\r\n      <!-- @webstack:hero-badge -->\r\n      Template v{{ appVersion }}\r\n    </span>\r\n\r\n    <div class=\"mx-auto mb-3 flex flex-col font-bold tracking-tighter justify-center items-center\">\r\n      <h1 class=\"text-white leading-[1.1] text-4xl md:text-6xl\">\r\n        <!-- @webstack:hero-title -->\r\n        Modern Nuxt\r\n      </h1>\r\n      <h2 class=\"text-primary leading-[1.1] text-4xl md:text-6xl\">\r\n        <!-- @webstack:hero-subtitle -->\r\n        Starter Template\r\n      </h2>\r\n    </div>\r\n\r\n    <p\r\n      class=\"block w-full max-w-2xl mx-auto mt-4 text-center text-gray-400 leading-relaxed text-lg md:text-xl\"\r\n    >\r\n      <!-- @webstack:hero-description -->\r\n      A clean, performant Nuxt 4 starter template with TypeScript and optimized developer experience.\r\n    </p>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { ROUTE_PATH } from \"@/types\"\r\nimport UiButton from \"@/components/ui/UiButton.vue\"\r\n\r\n// @webstack:i18n-locale-path\r\n\r\nconst handleGetStarted = () => {\r\n  console.log(\"Get Started\")\r\n}\r\n</script>\r\n\r\n<template>\r\n  <div\r\n    class=\"flex w-full gap-2 flex-col mt-8 max-w-[180px] md:gap-4 md:flex-row md:mt-12 md:max-w-[520px]\"\r\n  >\r\n    <UiButton\r\n      class=\"w-full\"\r\n      type=\"primary\"\r\n      @click=\"handleGetStarted\"\r\n    >\r\n      <!-- @webstack:home-actions-get-started -->\r\n      Get Started\r\n    </UiButton>\r\n    <UiButton\r\n      class=\"w-full\"\r\n      type=\"outline\"\r\n      :to=\"ROUTE_PATH.ABOUT\"\r\n    >\r\n      <!-- @webstack:home-actions-read-more -->\r\n      Read More\r\n    </UiButton>\r\n    <!-- @webstack:home-actions-blog -->\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/pages/about/AboutPage.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\nimport { ROUTE_PATH } from \"@/types\"\r\nimport AboutInfo from \"@/components/pages/about/AboutInfo.vue\"\r\nimport UiButton from \"@/components/ui/UiButton.vue\"\r\n\r\n// @webstack:i18n-locale-path\r\n</script>\r\n\r\n<template>\r\n  <div class=\"flex flex-col items-center justify-center min-h-[80vh] px-6 text-center\">\r\n    <h1 class=\"text-4xl font-bold text-white tracking-tighter mb-4\">\r\n      <!-- @webstack:about-title -->\r\n      About\r\n    </h1>\r\n\r\n    <p class=\"max-w-lg mx-auto text-gray-400 text-lg leading-relaxed mb-10\">\r\n      <!-- @webstack:about-description -->\r\n      This template is a starting point for your modern Nuxt 4 project.\r\n    </p>\r\n\r\n    <AboutInfo />\r\n\r\n    <UiButton\r\n      type=\"outline\"\r\n      class=\"mt-8 max-w-xs w-full\"\r\n      :to=\"ROUTE_PATH.HOME\"\r\n    >\r\n      <!-- @webstack:about-return-button -->\r\n      ← Return\r\n    </UiButton>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "app/components/pages/about/AboutInfo.vue",
+      "action": "replace-entire",
+      "content": "<script setup lang=\"ts\">\r\n// @webstack:about-info-imports\r\n\r\nconst features = [\r\n  // @webstack:about-features\r\n  { title: \"Modern Nuxt 4\", icon: \"⚡\" },\r\n  { title: \"TypeScript\", icon: \"📘\" },\r\n  { title: \"Performance\", icon: \"🚀\" },\r\n  { title: \"Modern Styling\", icon: \"🎨\" }\r\n]\r\n</script>\r\n\r\n<template>\r\n  <div class=\"grid grid-cols-2 gap-3 w-full max-w-md mt-2\">\r\n    <div\r\n      v-for=\"feature in features\"\r\n      :key=\"feature.title\"\r\n      class=\"flex items-center gap-3 p-3 rounded-lg bg-white/5 border border-white/10\"\r\n    >\r\n      <span class=\"text-xl\">{{ feature.icon }}</span>\r\n      <span class=\"text-sm font-medium text-gray-300\">\r\n        {{ feature.title }}\r\n      </span>\r\n    </div>\r\n  </div>\r\n</template>\r\n"
+    },
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "export default defineNuxtConfig({",
+      "lines": [
+        "import tailwindcss from \"@tailwindcss/vite\"",
+        ""
+      ]
+    },
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "  devtools: { enabled: true },",
+      "lines": [
+        "",
+        "  vite: {",
+        "    plugins: [tailwindcss()]",
+        "  },"
+      ]
+    },
+    {
+      "file": ".prettierrc.json",
+      "action": "replace-marker",
+      "marker": "\"plugins\": [\"@trivago/prettier-plugin-sort-imports\"]",
+      "content": "\"plugins\": [\"prettier-plugin-tailwindcss\", \"@trivago/prettier-plugin-sort-imports\"]"
+    },
+    {
+      "file": "app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-blog-label -->\n      Blog",
+      "lines": [
+        "{{ $t(\"home.actions.blog\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeActions.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:home-actions-blog-label -->\n      Blog",
+      "lines": [
+        "{{ $t(\"home.actions.blog\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-title -->Blog",
+      "lines": [
+        "{{ $t(\"blog.title\") }}"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/blog/BlogPage.vue",
+      "action": "replace-marker",
+      "marker": "<!-- @webstack:blog-title -->Blog",
+      "lines": [
+        "{{ $t(\"blog.title\") }}"
+      ],
+      "optional": true
+    }
+  ],
+  "packageJson": {
+    "dependencies": [
+      "tailwindcss"
+    ],
+    "devDependencies": [
+      "@tailwindcss/vite",
+      "prettier-plugin-tailwindcss"
+    ]
+  }
+}

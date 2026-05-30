@@ -1,0 +1,94 @@
+{
+  "name": "pinia",
+  "requires": [],
+  "copy": [
+    "app/stores/app.ts"
+  ],
+  "patches": [
+    {
+      "file": "nuxt.config.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:modules",
+      "lines": [
+        "    \"@pinia/nuxt\","
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:hero-imports",
+      "lines": [
+        "import { useAppStore } from \"@/stores/app\"",
+        "import { computed } from \"vue\""
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:hero-store-init",
+      "lines": [
+        "const appStore = useAppStore()"
+      ]
+    },
+    {
+      "file": "app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:hero-version\nconst appVersion = \"1.0.0\"",
+      "lines": [
+        "const appVersion = computed(() => appStore.version)"
+      ]
+    },
+    {
+      "file": "app/__tests__/utils.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:utils-imports",
+      "lines": [
+        "import { createPinia, setActivePinia } from \"pinia\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "app/__tests__/utils.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:utils-init",
+      "lines": [
+        "setActivePinia(createPinia())"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:hero-imports",
+      "lines": [
+        "import { useAppStore } from \"@/stores/app\"",
+        "import { computed } from \"vue\""
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:hero-store-init",
+      "lines": [
+        "const appStore = useAppStore()"
+      ],
+      "optional": true
+    },
+    {
+      "file": "layers/base/app/components/pages/home/HomeHero.vue",
+      "action": "replace-marker",
+      "marker": "// @webstack:hero-version\nconst appVersion = \"1.0.0\"",
+      "lines": [
+        "const appVersion = computed(() => appStore.version)"
+      ],
+      "optional": true
+    }
+  ],
+  "packageJson": {
+    "dependencies": [
+      "@pinia/nuxt",
+      "pinia"
+    ]
+  }
+}

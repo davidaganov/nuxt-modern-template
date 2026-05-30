@@ -1,0 +1,13 @@
+{
+  "envFile": ".env",
+  "json": {
+    "provider": "gemini",
+    "model": "gemini-flash-latest",
+    "envVarName": "NUXT_POLYGLOT_API_KEY",
+    "localeFormat": "short",
+    "locales": ["EN", "RU"],
+    "defaultLocale": "EN",
+    "localesDir": "i18n/locales",
+    "trackChanges": "carefully"
+  }
+}

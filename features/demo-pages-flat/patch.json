@@ -1,0 +1,42 @@
+{
+  "name": "demo-pages-flat",
+  "requires": [],
+  "copy": [
+    "app/pages/index.vue",
+    "app/pages/about.vue",
+    "app/types/enums/path.enum.ts",
+    "app/types/enums/index.ts",
+    "app/types/index.ts",
+    "app/components/pages/home/HomePage.vue",
+    "app/components/pages/home/HomeHero.vue",
+    "app/components/pages/home/HomeActions.vue",
+    "app/components/pages/about/AboutPage.vue",
+    "app/components/pages/about/AboutInfo.vue",
+    "app/components/ui/UiButton.vue",
+    "app/layouts/default.vue"
+  ],
+  "patches": [
+    {
+      "file": "app/types/enums/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:enum-exports",
+      "lines": [
+        "export * from \"./path.enum\""
+      ]
+    },
+    {
+      "file": "app/types/index.ts",
+      "action": "insert-before-marker",
+      "marker": "// @webstack:type-exports",
+      "lines": [
+        "export * from \"./enums\""
+      ]
+    },
+    {
+      "file": "app/app.vue",
+      "action": "replace-entire",
+      "content": "<template>\n  <div class=\"bg-background min-h-screen\">\n    <NuxtLayout>\n      <NuxtPage />\n    </NuxtLayout>\n  </div>\n</template>\n"
+    }
+  ],
+  "packageJson": {}
+}

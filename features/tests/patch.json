@@ -1,0 +1,30 @@
+{
+  "name": "tests",
+  "requires": [],
+  "copy": [
+    "vitest.config.ts",
+    "app/__tests__/utils.ts",
+    "app/__tests__/components/ui/UiButton.spec.ts",
+    "app/__tests__/components/pages/home/HomeHero.spec.ts",
+    "app/__tests__/components/pages/home/HomeActions.spec.ts",
+    "app/__tests__/components/pages/home/HomePage.spec.ts",
+    "app/__tests__/components/pages/about/AboutPage.spec.ts",
+    "app/__tests__/components/pages/about/AboutInfo.spec.ts",
+    "app/__tests__/stores/app.spec.ts",
+    "app/__tests__/components/ui/UiLanguageSwitcher.spec.ts"
+  ],
+  "patches": [],
+  "packageJson": {
+    "devDependencies": [
+      "@nuxt/test-utils",
+      "@vue/test-utils",
+      "vitest",
+      "@vitest/coverage-v8",
+      "happy-dom"
+    ],
+    "scripts": {
+      "test": "vitest run",
+      "test:coverage": "vitest run --coverage"
+    }
+  }
+}
