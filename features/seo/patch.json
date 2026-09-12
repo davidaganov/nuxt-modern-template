@@ -1,13 +1,17 @@
 {
-  "name": "seo",
-  "requires": [],
-  "copy": ["app/utils/seo.ts", "app/composables/useSiteHead.ts", "app/composables/useSiteI18nHead.ts"],
+  "copy": [
+    "app/utils/seo.ts",
+    "app/composables/useSiteHead.ts",
+    "app/composables/useSiteI18nHead.ts"
+  ],
   "patches": [
     {
       "file": "nuxt.config.ts",
       "action": "insert-before-marker",
       "marker": "// @webstack:modules",
-      "lines": ["    \"@nuxtjs/seo\","]
+      "lines": [
+        "    \"@nuxtjs/seo\","
+      ]
     },
     {
       "file": "nuxt.config.ts",
@@ -32,11 +36,21 @@
       "file": "app/app.vue",
       "action": "insert-before-marker",
       "marker": "<template>",
-      "lines": ["<script setup lang=\"ts\">", "useSiteHead()", "</script>", ""]
+      "lines": [
+        "<script setup lang=\"ts\">",
+        "useSiteHead()",
+        "</script>",
+        ""
+      ]
     }
   ],
   "packageJson": {
-    "dependencies": ["@nuxtjs/seo"],
-    "devDependencies": ["satori", "@resvg/resvg-js"]
+    "dependencies": [
+      "@nuxtjs/seo"
+    ],
+    "devDependencies": [
+      "satori",
+      "@resvg/resvg-js"
+    ]
   }
 }

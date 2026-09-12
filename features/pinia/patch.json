@@ -1,6 +1,4 @@
 {
-  "name": "pinia",
-  "requires": [],
   "copy": [
     "app/stores/app.ts"
   ],

@@ -1,6 +1,4 @@
 {
-  "name": "demo-pages-flat",
-  "requires": [],
   "copy": [
     "app/pages/index.vue",
     "app/pages/about.vue",
@@ -14,6 +12,9 @@
     "app/components/pages/about/AboutInfo.vue",
     "app/components/ui/UiButton.vue",
     "app/layouts/default.vue"
+  ],
+  "overwrite": [
+    "app/app.vue"
   ],
   "patches": [
     {
@@ -31,11 +32,6 @@
       "lines": [
         "export * from \"./enums\""
       ]
-    },
-    {
-      "file": "app/app.vue",
-      "action": "replace-entire",
-      "content": "<template>\n  <div class=\"bg-background min-h-screen\">\n    <NuxtLayout>\n      <NuxtPage />\n    </NuxtLayout>\n  </div>\n</template>\n"
     }
   ],
   "packageJson": {}

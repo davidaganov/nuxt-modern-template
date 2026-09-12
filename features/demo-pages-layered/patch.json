@@ -1,6 +1,4 @@
 {
-  "name": "demo-pages-layered",
-  "requires": [],
   "copy": [
     "layers/base/app/pages/index.vue",
     "layers/base/app/pages/about.vue",
